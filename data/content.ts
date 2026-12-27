@@ -2,7 +2,7 @@
 
 export const siteMeta = {
   name: "Cullum & Co",
-  tagline: "I'm Scott Cullum, a creative technologist and hands-on technical leader. I help teams shape ideas, build prototypes, and guide products through delivery.",
+  tagline: "I'm Scott Cullum, an independent creative technologist. I join agency creative teams early and build working prototypes they can put in front of a client.",
   url: "https://cullumandco.com",
   email: "scott@cullumandco.com",
   social: {
@@ -12,55 +12,65 @@ export const siteMeta = {
 
 export const nav = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
   { label: "Work", href: "/work" },
+  { label: "Services", href: "/services" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "#contact" },
 ];
 
 // ---------- HOME ----------
 
 export const homePage = {
   hero: {
-    title: "Cullum & Co",
-    subtitle: "I'm Scott Cullum. I help teams turn early ideas into working products.",
-    body: [
-      "I'm a creative technologist and hands-on technical leader. I shape the experience, build prototypes to test difficult ideas, and guide the technical decisions behind delivery.",
-      "Cullum & Co is my practice, with room for trusted collaborators and AI agents when the work calls for them. You work directly with me.",
-    ],
-    cta: {
-      label: "View work",
-      href: "/work",
+    eyebrow: "Scott Cullum / Creative technology for agencies",
+    // `strip` is set on the marigold strip. Together they read as one sentence.
+    title: { lead: "Some ideas need to be made before they can be", strip: "understood." },
+    intro:
+      "Your creative team has an idea. The client wants to see it. I’ll sit down with you, figure out the tricky part and build something we can put in their hands.",
+    primary: { label: "Send me the brief", href: `mailto:${siteMeta.email}` },
+    secondary: { label: "See the work", href: "#work" },
+    print: {
+      src: "/images/art/practice-room.webp",
+      alt: "Two-color print of a microphone on a stand at an industrial window, with Baltimore rooftops, a low sun and the Shot Tower outside.",
+      width: 760,
+      height: 504,
+      caption: "Practice room / Baltimore",
     },
   },
   howIHelp: {
-    heading: "How I help",
+    heading: "Bring me in early.",
     items: [
-      { label: "Direction and decisions", href: "/services#direction-and-decisions" },
-      { label: "Prototyping and technical leadership", href: "/services#prototyping-and-technical-leadership" },
-      { label: "Helping teams work better", href: "/services#helping-teams-work-better" },
+      {
+        title: "Kick the idea around.",
+        body: "We’ll talk through what someone actually does. What happens after the first tap? What should it feel like?",
+      },
+      {
+        title: "Build the part we’re unsure of.",
+        body: "I’ll make a working version of the interaction that could make or break the idea. We’ll try it together and see where we can push it.",
+      },
+      {
+        title: "Put it in front of someone.",
+        body: "You’ll get a prototype to show your client and a clear account of what works, what we simulated and what it’ll take to ship.",
+      },
     ],
   },
   featuredWork: {
     heading: "Selected work",
-    intro: "Work in conservation, retail, and applied AI, alongside a product from my own practice.",
     projects: [
       {
         slug: "wwf-together",
-        description: "I helped shape the interactions and stabilized technical delivery on an Apple Design Award–winning iPad experience.",
+        credit: "Scott Cullum at AKQA",
+        description: "Tilt the iPad and a penguin’s dark back and white belly help it disappear from view.",
+        linkLabel: "See how WWF Together moves",
       },
       {
         slug: "verizon-express-store",
-        description: "I led hands-on prototyping of self-service kiosks and wall experiences for a new retail model.",
-      },
-      {
-        slug: "real-time-ai-translation",
-        description: "I led the design of an offline translation prototype, demonstrated by the team in three weeks.",
-      },
-      {
-        slug: "kettel",
-        description: "A shared planning workspace for strategy, design, and engineering teams working with AI coding agents.",
+        credit: "Scott Cullum at AKQA",
+        description: "A wall of synchronized displays and a self-service kiosk, tried at full scale before the store was real.",
+        linkLabel: "See how we built the Verizon store",
       },
     ],
+    archive: { label: "See all the work", href: "/work" },
   },
 };
 
@@ -68,25 +78,44 @@ export const homePage = {
 
 export const aboutPage = {
   hero: {
-    kicker: "",
-    title: "About Scott Cullum",
-    subtitle: "A background in design and a career in building.",
+    label: "About Scott Cullum",
+    title: { lead: "I got into code to make my designs", strip: "respond." },
+    intro:
+      "I started in graphic design and got into programming because I wanted to make the things I was designing move and respond. I’ve worked between the two ever since.",
+  },
+  scanner: {
+    src: "/images/art/two-passes.webp",
+    alt: "Print of a hand dragging a handheld scanner over a maple leaf. Behind the scanner the leaf breaks into blocks and streaks.",
+    heading: "Two passes, two pictures",
+    body: [
+      "Drag a handheld scanner across a leaf and your hand ends up in the picture. Go too fast and the image tears. Go again and it tears somewhere else.",
+      "That’s how I like to work with new tools. Try something, look closely at what comes back, then change how you’re holding it. AI is one of the tools I use this way. The questions stay the same. Does it respond the way you’d expect? Does it feel good to use?",
+    ],
   },
   sections: [
     {
-      heading: "Scott Cullum",
+      id: "scott-cullum",
+      heading: "Where I learned it",
       body: [
-        "I started in web design and front-end development. My work grew from campaign and commerce sites at Under Armour to apps, platforms, and retail experiences at AKQA, then engineering leadership at Red Antler and creative technology at World Wide Technology.",
-        "I've stayed hands-on as the roles changed. The work has involved developing interactions with designers, building prototypes, leading engineering teams, and helping clients decide what to make.",
+        "My work grew from campaign and commerce sites at Under Armour to apps, platforms and retail experiences at AKQA, then to Head of Technology at Red Antler.",
+        "At AKQA, my design partner Liz and I worked out how gestures could tell an animal’s story for WWF Together. The team earned an Apple Design Award. For Verizon Express Store, my creative partner Jim and I learned what was possible by building at full scale, first in the office and then in a warehouse.",
+        "At Red Antler, I worked with early-stage companies and lean teams. Prototypes helped everyone see what they were agreeing to.",
       ],
     },
     {
-      heading: "What shaped my approach",
+      id: "wwt",
+      heading: "What I do at WWT",
       body: [
-        "On WWF Together at AKQA, I helped stabilize a project whose launch was at risk while partnering with design on the animal interactions. The job required attention to both the creative idea and the working relationship with the external developers. The team shipped an iPad experience that earned an Apple Design Award.",
-        "Verizon Express Store put the work in a physical setting. I led prototypes of kiosks and wall experiences, working through hardware constraints and connections to point-of-sale systems. We tested a full-scale store in the office and a warehouse before taking it into market.",
-        "At Red Antler, I worked with early-stage companies and lean teams, using prototypes to clarify expectations and modular systems when resources were limited. At World Wide Technology, I created Ignition Zero and Project AIR to support two different needs: testing product ideas and developing custom AI solutions.",
-        "That experience shapes how I work now. I build early enough to test the idea, work through the constraints with the people responsible for delivery, and stay involved as the details change. I'm based near Washington, DC, and work remotely with teams across the country.",
+        "I’m Director of Creative Technology at World Wide Technology. I built a creative technology practice there to bring technologists into early design conversations. It has grown into a collaborative partner across disciplines.",
+        "Ignition Zero and Project AIR are WWT programs from that work. They belong to WWT and aren’t part of Cullum & Co.",
+      ],
+    },
+    {
+      id: "cullum-and-co",
+      heading: "What Cullum & Co. is",
+      body: [
+        "Cullum & Co. is my independent practice. I join an agency’s creative team while the idea is still taking shape, argue over the details with you and build the prototype myself.",
+        "I’m based near Washington, DC, and work remotely with teams across the country.",
       ],
     },
   ],
@@ -94,74 +123,59 @@ export const aboutPage = {
 
 // ---------- SERVICES ----------
 
+// Section ids are public deep links from earlier versions of this page. Keep them.
 export const servicesPage = {
   hero: {
-    title: "Services",
-    intro: [
-      "Bring me in when you need to choose a direction, test a difficult idea, or help your team deliver it.",
+    label: "Services / A first project",
+    title: { lead: "What’s the part you can’t quite", strip: "picture?" },
+    intro:
+      "Bring me a live brief. We’ll find the one question the idea depends on, and I’ll build something you can use to answer it.",
+  },
+  agreement: {
+    id: "direction-and-decisions",
+    label: "Before we start",
+    heading: "We agree on four things.",
+    items: [
+      { title: "One question", body: "What do we need to see working before anyone can say yes to the idea?" },
+      { title: "The scope", body: "What I’ll build, what we’ll fake and what we’ll leave alone." },
+      { title: "A fixed fee", body: "One price for the project, settled before I start." },
+      { title: "A handoff date", body: "A day the prototype is in your hands, set around your client meeting." },
     ],
   },
-  services: [
-    {
-      id: "direction-and-decisions",
-      name: "Direction and decisions",
-      summary: "Work out what to make, why it matters, and what it will take.",
-      description: [
-        "When priorities compete or an idea is still taking shape, I help your team choose a direction and make the product and technical decisions behind it.",
-      ],
-      whatThisIncludes: [
-        "Prioritization, direction, and feasibility guidance",
-        "Translating loose concepts into concrete next steps",
-        "Technical scoping and decision support",
-        "Connecting design intent with engineering constraints",
-      ],
-      goodFor: [
-        "Teams choosing a direction, weighing trade-offs, or needing an ongoing senior perspective.",
-      ],
-    },
-    {
-      id: "prototyping-and-technical-leadership",
-      name: "Prototyping and technical leadership",
-      summary: "Test the idea in something people can use.",
-      description: [
-        "I build prototypes to explore interactions and test assumptions, then help shape the architecture and delivery approach for the work ahead.",
-      ],
-      whatThisIncludes: [
-        "Prototypes and proofs of concept",
-        "Fast-turn exploration across design and engineering",
-        "Front-end architecture and planning",
-        "Component and design system guidance",
-        "Hands-on collaboration with your team",
-        "Clear, practical recommendations",
-      ],
-      goodFor: [
-        "Teams testing a concept before committing, preparing for investment, or needing technical leadership through delivery.",
-      ],
-    },
-    {
-      id: "helping-teams-work-better",
-      name: "Helping teams work better",
-      summary: "Improve how design and engineering work together.",
-      description: [
-        "I work with your team to find bottlenecks, simplify handoffs, and introduce tools and practices they can use in the work.",
-      ],
-      whatThisIncludes: [
-        "Workflow and process improvements",
-        "Stronger collaboration between design and engineering",
-        "Coaching on AI tools and agent workflows",
-        "Reduction of unnecessary complexity",
-      ],
-      goodFor: [
-        "Teams that need to improve delivery, collaborate more closely, or put AI tools to practical use.",
-      ],
-    },
-  ],
-  engagement: {
-    heading: "How engagements work",
+  example: {
+    label: "Illustrative brief / Mobile ordering",
+    note: "This is a made-up example, not client work.",
+    heading: "Reorder lunch with one tap.",
     body: [
-      "I usually work part-time as a fractional partner, combining advisory support with hands-on work. Weekly or biweekly working sessions give us a regular place to make decisions and review progress.",
-      "I use AI tools and agents where they help me explore, prototype, and build. When an engagement needs more depth, I bring in designers, engineers, and specialists I've worked with before.",
+      "Say your client wants customers to reorder lunch with one tap. Easy enough. What if the side they had last time is sold out?",
+      "I’d build that moment. We’d put it on a phone, try a few ways to swap the side and see if the order still feels easy.",
     ],
+    facts: [
+      { label: "The question", value: "Can we swap a sold-out side without losing the one-tap feeling?" },
+      { label: "What I’d build", value: "The reorder and a few versions of the swap, running on a phone." },
+      { label: "What we’d simulate", value: "The menu, the stock and the payment." },
+    ],
+  },
+  handoff: {
+    id: "prototyping-and-technical-leadership",
+    label: "At the handoff",
+    heading: "Here’s what you’ll have.",
+    items: [
+      { title: "A working prototype", body: "Something your client can pick up and try." },
+      { title: "A walkthrough", body: "I’ll take your team through how it behaves and why, so you can present it." },
+      { title: "The limitations", body: "A plain list of what works, what we simulated and what we didn’t test." },
+      { title: "Next steps", body: "What it’ll take to ship, written for the people who’d build it." },
+    ],
+  },
+  together: {
+    id: "helping-teams-work-better",
+    label: "Working together",
+    heading: "Your client. Your team. I’m in the room.",
+    body: [
+      "You keep the client relationship. I join your creative team while the idea is taking shape, question the details and build the prototype myself.",
+      "The project ends at the handoff. If it raises another question worth building, we’ll treat that as a new brief.",
+    ],
+    cta: { label: "See the work", href: "/work" },
   },
 };
 
@@ -169,11 +183,17 @@ export const servicesPage = {
 
 export const workPage = {
   hero: {
-    title: "Work",
-    intro: [
-      "Selected projects from Cullum & Co and my work at AKQA and World Wide Technology, with my role and contributions in each case study.",
-    ],
+    label: "Work",
+    title: "Things I helped make.",
+    intro:
+      "Client work from AKQA, my work at World Wide Technology and a few experiments of my own. Each project names where it was made and what I did.",
   },
+  // Independent experiments stay apart from commissioned and employer work.
+  groups: [
+    { company: "AKQA", heading: "Client work at AKQA", label: "AKQA" },
+    { company: "World Wide Technology", heading: "At World Wide Technology", label: "WWT / Professional experience" },
+    { company: "Cullum & Co", heading: "Independent experiments", label: "Cullum & Co. / Self-initiated" },
+  ],
   projects: [
     {
       slug: "cadence",
@@ -182,6 +202,7 @@ export const workPage = {
       tagline:
         "An open-source context layer that helps coding agents adapt to how you're working.",
       image: "/images/work/cadence/cadence.webp",
+      imageAlt: "Cadence website with the headline “Agents that read the room.” beside a small music-reading panel.",
       externalUrl: "https://cullumco.github.io/cadence/",
       externalLabel: "Visit the Cadence site →",
       sections: [
@@ -208,6 +229,7 @@ export const workPage = {
       tagline:
         "A shared planning workspace for strategy, design, and engineering teams working with coding agents.",
       image: "/images/work/kettel/kettel.webp",
+      imageAlt: "Kettel website with a shared plan annotated by strategy, creative and technology.",
       externalUrl: "https://kettel.cullum.co",
       externalLabel: "Visit the Kettel site →",
       sections: [
@@ -234,6 +256,7 @@ export const workPage = {
       tagline:
         "Two programs I created at WWT for product exploration and custom AI solution development.",
       image: "/images/work/ignition/ignition-zero-project-air.avif",
+      imageAlt: "Sparks and a flame against a dark background.",
       sections: [
         {
           heading: "",
@@ -263,6 +286,7 @@ export const workPage = {
       tagline:
         "An offline translation prototype demonstrated in three weeks for a defense agency.",
       image: "/images/work/defense/real-time-ai-translation.jpg",
+      imageAlt: "Dark vehicle interior with a laptop and communications equipment.",
       externalUrl: "https://www.wwt.com/case-study/real-time-ai-translation-expands-tactical-intelligence-for-defense-agency",
       sections: [
         {
@@ -284,22 +308,31 @@ export const workPage = {
       slug: "wwf-together",
       name: "WWF Together",
       company: "AKQA",
-      tagline:
-        "An Apple Design Award–winning iPad experience that turned conservation facts into tactile, personal moments.",
+      tagline: "How do you make someone feel close to an animal they’ll never meet? We started with their hands.",
+      description:
+        "How Scott Cullum and his design partner Liz used tilt and flap gestures to tell animal stories in WWF Together, AKQA’s Apple Design Award-winning iPad app.",
       image: "/images/work/wwf/wwf-together.webp",
+      imageAlt: "Three iPads showing WWF Together, surrounded by origami pandas and other animals.",
       videoUrl: "https://www.youtube.com/embed/pCkjfC5se7c",
       sections: [
         {
           heading: "",
           body: [
-            "When I joined WWF Together at AKQA, quality concerns, unclear ownership, and slipping deadlines were putting the launch at risk. I reset the technical direction and expectations with the external developers, and established a workable cadence with the creative lead.",
-            "I also partnered with design on bespoke interactions for the animals. Our team shipped an iPad experience that helped people connect with endangered species and earned an Apple Design Award.",
+            "At AKQA, my design partner Liz and I worked out how a gesture could tell an animal’s story. Each animal got its own idea, and the iPad itself became part of it.",
           ],
         },
         {
-          heading: "Using the device to tell the story",
+          heading: "How does a penguin hide?",
           body: [
-            "We used the iPad's hardware capabilities to turn conservation facts into tactile interactions. Each animal called for its own idea and behavior. I worked closely with design to develop those interactions while keeping technical delivery on course with the external team.",
+            "Tilt the iPad and you can see how a penguin’s dark back and white belly help it disappear from view, from above and from below.",
+            "For the monarch butterfly, we asked people to flap the iPad. Try doing that with a straight face.",
+          ],
+        },
+        {
+          heading: "Holding the bar together",
+          body: [
+            "External developers built the app with us. When I joined, quality and deadlines were slipping. Liz and I set a bar for how each interaction should feel, and I worked with the developers to turn our feedback into something they could act on.",
+            "The team shipped the app and earned an Apple Design Award.",
           ],
         },
       ],
@@ -308,22 +341,30 @@ export const workPage = {
       slug: "verizon-express-store",
       name: "Verizon Express Store",
       company: "AKQA",
-      tagline:
-        "A prototype-driven retail concept that tested self-service models in smaller, faster Verizon stores.",
+      tagline: "We built a store in the office. Then we built it again in a warehouse.",
+      description:
+        "How an AKQA team prototyped Verizon Express Store at full scale. Scott Cullum worked on the BrightSign back wall and supported the kiosk and display sync.",
       image: "/images/work/verizon/verizon-express-store.webp",
+      imageAlt: "Verizon Express store with a wall-sized display, a pickup counter and self-service screens.",
       videoUrl: "https://player.vimeo.com/video/521468161?title=0&byline=0&portrait=0",
       sections: [
         {
           heading: "",
           body: [
-            "Verizon wanted to test smaller stores with lighter staffing and faster service. I led hands-on prototyping of the large wall experiences and self-service kiosks, including their interaction patterns and transaction flows.",
-            "The team took the concept from a full-scale prototype into market. The pilot showed that key transactions could move to self-service touchpoints, giving Verizon a basis for exploring new store formats.",
+            "Verizon wanted to test a smaller, faster store where people could help themselves. Jim, my creative partner at AKQA, kept pushing us to try things at full scale. That’s how we learned what was possible.",
           ],
         },
         {
-          heading: "Testing at the scale of a store",
+          heading: "What I worked on",
           body: [
-            "We built the prototype store in the office, rebuilt it in a warehouse, and then tested it in market. I worked through hardware constraints and connections to back-end and point-of-sale systems, keeping a fast feedback loop with design and retail operations. Testing the physical environment was part of designing the digital experience.",
+            "I worked on the back wall, a large display driven by BrightSign players. I also supported the team on the kiosk and on keeping the displays in sync.",
+          ],
+        },
+        {
+          heading: "Why we built it twice",
+          body: [
+            "A screen on a desk can’t tell you how a store feels to walk into. So we built one in the office, then built it again in a warehouse, and worked it out standing up.",
+            "The prototype eventually went into a live store pilot.",
           ],
         },
       ],
@@ -335,6 +376,7 @@ export const workPage = {
       tagline:
         "Front-end leadership for a platform redesign that made model-year updates easier to deliver.",
       image: "/images/work/audi/audiusa.webp",
+      imageAlt: "AudiUSA.com on a phone, tablet and laptop, each showing a red Audi.",
       videoUrl: "https://player.vimeo.com/video/350079404?title=0&byline=0&portrait=0",
       sections: [
         {
@@ -359,6 +401,7 @@ export const workPage = {
       tagline:
         "A mobile product vision organized around the value of AARP membership.",
       image: "/images/work/aarp/aarp-now.webp",
+      imageAlt: "Three phones showing AARP Now events, news and member offers.",
       videoUrl: "https://www.youtube.com/embed/2KvnUApNEcs",
       sections: [
         {
@@ -377,6 +420,7 @@ export const workPage = {
       tagline:
         "A data-driven social campaign that turned Facebook's open graph into a narrative about personal exposure.",
       image: "/images/work/watchdogs/watchdogs-digital-shadow.webp",
+      imageAlt: "Digital Shadow title over a grid of personal photos and the line “We know who you care about.”",
       videoUrl: "https://www.youtube.com/embed/Dvn5aegzcts",
       sections: [
         {
@@ -455,8 +499,8 @@ export const timelinePage = {
         "My work ranged from early mobile web to Alexa skills, from pitch sprints to production launches. I helped shape the relationship between technology and creativity—ensuring our ideas worked as well as they looked.",
       ],
       highlights: [
-        "Led the tech track for Verizon's Express retail pilot, from hardware to commerce integration",
-        "Built an award-winning iPad app for WWF, honored with an Apple Design Award",
+        "Worked on the BrightSign back wall for Verizon's Express retail pilot, and supported the kiosk and display sync",
+        "Shaped gesture interactions for WWF Together, which earned the team an Apple Design Award",
         "Created a dungeon-quest Alexa skill for Bethesda's E3 showcase",
         "Supported Audi of America through a major platform transition as they named AKQA AOR",
       ],
@@ -529,9 +573,9 @@ export const timelinePage = {
 // ---------- FOOTER ----------
 
 export const footer = {
-  heading: "Let's talk about the work",
-  invitation: "Tell me what you're trying to make, where you're stuck, and what kind of help would be useful. If you have a timeline in mind, include that too.",
+  heading: "Send me the brief.",
+  invitation: "A sketch works, too. Tell me what you’re trying to make and the part you’re still figuring out.",
   email: siteMeta.email,
-  linkedinLabel: "LinkedIn →",
-  tagline: "Scott Cullum · Creative technology, design, and engineering.",
+  linkedinLabel: "LinkedIn",
+  tagline: "Scott Cullum / Creative technologist",
 };

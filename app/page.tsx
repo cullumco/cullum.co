@@ -6,7 +6,7 @@ import { Navigation } from './components/Navigation';
 
 export default function Page() {
   return (
-    <div className="min-h-screen bg-white text-neutral-900">
+    <>
       <Navigation />
       <main id="main-content">
         <Home />
@@ -14,7 +14,6 @@ export default function Page() {
         <Work />
       </main>
       <Footer />
-    </div>
+    </>
   );
 }
-

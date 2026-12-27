@@ -1,28 +1,28 @@
 # Cullum & Co — Scott Cullum
 
-> I'm Scott Cullum, a creative technologist and hands-on technical leader. I help teams turn early ideas into working products.
+> I'm Scott Cullum, an independent creative technologist. I join agency creative teams early and build working prototypes they can put in front of a client.
 
-I shape the experience, build prototypes to test difficult ideas, and guide the technical decisions behind delivery.
+The agency owns the client relationship. I work with the creative team while the idea is taking shape, question the details and build the prototype myself.
 
 ## How I help
 
-- Direction and decisions: product priorities, feasibility, technical scoping, and next steps
-- Prototyping and technical leadership: prototypes, front-end architecture, design systems, and hands-on collaboration
-- Helping teams work better: workflows, design/engineering collaboration, and coaching on AI tools and agents
+- Kick the idea around: work through what someone actually does and how it should feel
+- Build the part we're unsure of: a working version of the interaction that could make or break the idea
+- Put it in front of someone: a prototype to show the client, with a clear account of what works, what was simulated and what it will take to ship
 
-## How engagements work
+## How a first project works
 
-Cullum & Co is my practice. I usually work part-time as a fractional partner, combining advisory support with hands-on work. I use AI tools and agents where they help me explore and build, and bring in trusted collaborators when an engagement needs more depth.
+We agree on one question, the scope, a fixed fee and a handoff date before I start. You get a working prototype, a walkthrough, its limitations and next steps.
 
 ## Pages
 
-- [About me](https://cullumandco.com/about): my practice, biography, and career experience
-- [Services](https://cullumandco.com/services): engagement models and offerings
-- [Work](https://cullumandco.com/work): my Cullum & Co projects and work at World Wide Technology and AKQA, with the original organization credits and my account of each contribution
+- [About me](https://cullumandco.com/about): my background, my current role at WWT and my career experience
+- [Services](https://cullumandco.com/services): how a first project works, with an illustrative brief
+- [Work](https://cullumandco.com/work): work at AKQA and World Wide Technology with original credits, and my independent experiments
 
 ## Contact
 
-Tell me what you're trying to make, where you're stuck, and what kind of help would be useful. Include any timeline you have in mind.
+A sketch works, too. Tell me what you're trying to make and the part you're still figuring out.
 
 - Email: scott@cullumandco.com
 - [Scott on LinkedIn](https://www.linkedin.com/in/scullum/)

@@ -1,15 +1,23 @@
 import { workPage, siteMeta } from '@/data/content';
-import { socialImage } from '@/data/brand';
+import { pageMetadata } from '@/data/brand';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Navigation } from '@/app/components/Navigation';
 import { Footer } from '@/app/components/Footer';
+import { Folio } from '@/app/components/Folio';
 
 interface PageProps {
   params: {
     slug: string;
   };
+}
+
+type Project = (typeof workPage.projects)[number];
+
+/** Search and sharing copy. Falls back to the visible tagline. */
+function descriptionOf(project: Project) {
+  return ('description' in project && project.description) || project.tagline;
 }
 
 export async function generateStaticParams() {
@@ -27,30 +35,12 @@ export async function generateMetadata({ params }: PageProps) {
     };
   }
 
-  const url = `${siteMeta.url}/work/${project.slug}`;
-
-  return {
+  return pageMetadata({
     title: `${project.name} - Cullum & Co`,
-    description: project.tagline,
-    alternates: {
-      canonical: url,
-    },
-    openGraph: {
-      title: `${project.name} - Cullum & Co`,
-      description: project.tagline,
-      url: url,
-      siteName: 'Cullum & Co',
-      locale: 'en_US',
-      type: 'article',
-      images: [socialImage],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${project.name} - Cullum & Co`,
-      description: project.tagline,
-      images: [socialImage],
-    },
-  };
+    description: descriptionOf(project),
+    path: `/work/${project.slug}`,
+    type: 'article',
+  });
 }
 
 export default function ProjectPage({ params }: PageProps) {
@@ -62,138 +52,110 @@ export default function ProjectPage({ params }: PageProps) {
 
   const [introduction, ...sections] = project.sections;
 
+  const isIndependent = project.company === siteMeta.name;
+  const scott = {
+    '@type': 'Person',
+    name: 'Scott Cullum',
+    '@id': `${siteMeta.url}/about#scott-cullum`,
+    url: `${siteMeta.url}/about`,
+  };
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
     name: project.name,
-    description: project.tagline,
-    author: {
-      '@type': 'Person',
-      name: 'Scott Cullum',
-      '@id': `${siteMeta.url}/about#scott-cullum`,
-      url: `${siteMeta.url}/about`,
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: project.company,
-    },
+    description: descriptionOf(project),
+    // Scott is one contributor to agency and employer work, not its author.
+    ...(isIndependent ? { author: scott } : { contributor: scott }),
+    publisher: { '@type': 'Organization', name: project.company },
     url: `${siteMeta.url}/work/${project.slug}`,
-    image: project.image,
+    image: `${siteMeta.url}${project.image}`,
   };
 
   return (
-    <div className="min-h-screen bg-white text-neutral-900">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Navigation />
-      <main id="main-content" className="pt-32 pb-24 px-8">
-        <div className="max-w-4xl mx-auto">
-          {/* Back link */}
-          <Link
-            href="/work"
-            className="inline-flex items-center text-neutral-600 hover:text-orange-600 transition-colors mb-12"
-          >
-            ← Back to work
-          </Link>
+      <main id="main-content" className="shell pb-16 pt-28 md:pb-24 lg:pt-32">
+        <Folio
+          label={isIndependent ? 'Independent experiment / Scott Cullum' : `Scott Cullum at ${project.company}`}
+        />
 
-          {/* Project header */}
-          <div className="mb-16">
-            <p className="text-sm uppercase tracking-[0.2em] text-neutral-500 mb-6 font-semibold">
-              Scott Cullum · {project.company}
-            </p>
-            <h1 className="text-5xl md:text-6xl font-semibold leading-tight tracking-tight mb-6 text-orange-600">
-              {project.name}
-            </h1>
-            <p className="text-2xl text-neutral-700 leading-relaxed max-w-prose">
+        <header className="mb-12 grid gap-8 md:mb-16 lg:grid-cols-12 lg:gap-10">
+          <h1 className="headline lg:col-span-7">{project.name}</h1>
+          <div className="lg:col-span-5 lg:pt-2">
+            <p className="max-w-[34rem] text-2xl font-bold leading-snug tracking-[-0.02em]">
               {project.tagline}
             </p>
-            {'externalUrl' in project && project.externalUrl && (
-              <div className="mt-8">
-                <a
-                  href={project.externalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block text-sm uppercase tracking-wide font-medium border-b-2 border-orange-600 hover:border-orange-700 text-orange-600 hover:text-orange-700 transition-colors pb-1"
-                >
-                  {('externalLabel' in project && project.externalLabel) ||
-                    'Read full case study →'}
-                </a>
+            {introduction && (
+              <div className="mt-6 max-w-prose space-y-5 text-lg leading-relaxed">
+                {introduction.body.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
               </div>
             )}
+            {'externalUrl' in project && project.externalUrl && (
+              <a
+                href={project.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link mt-6"
+              >
+                {('externalLabel' in project && project.externalLabel) || 'Read full case study →'}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
           </div>
+        </header>
 
-          {/* Establish the problem, contribution, and outcome before the media. */}
-          {introduction && (
-            <div className="space-y-6 text-lg text-neutral-700 leading-relaxed max-w-prose mb-16">
-              {introduction.body.map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
-            </div>
+        <div className="relative -mx-5 aspect-video bg-ink sm:mx-0">
+          {'videoUrl' in project && project.videoUrl ? (
+            <iframe
+              src={project.videoUrl}
+              title={`${project.name} video`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="absolute inset-0 h-full w-full"
+            />
+          ) : (
+            <Image
+              src={project.image}
+              alt={project.imageAlt}
+              fill
+              sizes="(max-width: 1440px) 100vw, 1312px"
+              className="object-cover"
+              priority
+            />
           )}
+        </div>
 
-          {/* Video player */}
-          {project.videoUrl && (
-            <div className="aspect-[16/9] relative bg-neutral-900 mb-16 -mx-8 md:mx-0">
-              <iframe
-                src={project.videoUrl}
-                title={`${project.name} video`}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="absolute inset-0 w-full h-full"
-              />
-            </div>
-          )}
-
-          {/* Hero image */}
-          {project.image && !project.videoUrl && (
-            <div className="aspect-[16/9] relative bg-neutral-100 mb-16 -mx-8 md:mx-0">
-              <Image
-                src={project.image}
-                alt={project.name}
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1200px"
-                className="object-cover"
-                priority
-              />
-            </div>
-          )}
-
-          {/* Project sections */}
-          <div className="space-y-16">
-            {sections.map((section, index) => (
-              <div key={index}>
-                {section.heading && (
-                  <h2 className="text-3xl font-semibold tracking-tight mb-4">
-                    {section.heading}
-                  </h2>
-                )}
-                <div className="space-y-6 text-lg text-neutral-700 leading-relaxed max-w-prose">
-                  {section.body.map((paragraph, pIndex) => (
-                    <p key={pIndex}>{paragraph}</p>
-                  ))}
-                </div>
-                {index < sections.length - 1 && (
-                  <div className="h-px bg-neutral-200 mt-16"></div>
-                )}
-              </div>
-            ))}
-          </div>
-
-          {/* Navigation to next project */}
-          <div className="mt-24 pt-12 border-t border-neutral-200">
-            <Link
-              href="/work"
-              className="inline-block text-sm uppercase tracking-wide font-medium border-b border-neutral-400 hover:border-neutral-900 transition-colors pb-1"
+        <div className="mt-12 md:mt-16">
+          {sections.map((section) => (
+            <section
+              key={section.heading}
+              className="grid gap-5 border-t border-ink py-8 md:grid-cols-12 md:gap-10 md:py-12"
             >
-              View work
-            </Link>
-          </div>
+              <h2 className="text-3xl font-bold leading-tight tracking-[-0.03em] md:col-span-5">
+                {section.heading}
+              </h2>
+              <div className="max-w-prose space-y-5 text-lg leading-relaxed md:col-span-7">
+                {section.body.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+
+        <div className="border-t border-ink pt-6">
+          <Link href="/work" className="text-link text-xl">
+            Back to all the work
+          </Link>
         </div>
       </main>
-
       <Footer />
-    </div>
+    </>
   );
 }

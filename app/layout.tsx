@@ -1,47 +1,37 @@
-import type { Metadata } from 'next';
-import { Manrope } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Barlow_Condensed, DM_Mono, Inter } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
 import { siteMeta } from '@/data/content';
-import { socialImage } from '@/data/brand';
+import { pageMetadata } from '@/data/brand';
 import wordmark from '@/public/images/cullum-and-co-wordmark.png';
 import './globals.css';
 
-const manrope = Manrope({
+const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
+const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: '700',
   display: 'swap',
-  variable: '--font-manrope',
+  variable: '--font-barlow-condensed',
+});
+const dmMono = DM_Mono({
+  subsets: ['latin'],
+  weight: '400',
+  display: 'swap',
+  variable: '--font-dm-mono',
 });
 
 export const metadata: Metadata = {
-  title: 'Cullum & Co - Scott Cullum, Creative Technologist',
-  description: siteMeta.tagline,
   metadataBase: new URL(siteMeta.url),
-  alternates: {
-    canonical: siteMeta.url,
-  },
-  openGraph: {
-    title: 'Cullum & Co - Scott Cullum, Creative Technologist',
+  ...pageMetadata({
+    title: 'Cullum & Co - Scott Cullum, Creative Technology for Agencies',
     description: siteMeta.tagline,
-    url: siteMeta.url,
-    siteName: siteMeta.name,
-    locale: 'en_US',
-    type: 'website',
-    images: [socialImage],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Cullum & Co - Scott Cullum, Creative Technologist',
-    description: siteMeta.tagline,
-    images: [socialImage],
-  },
+    path: '',
+  }),
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = { themeColor: '#F6F0DE' };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -52,7 +42,7 @@ export default function RootLayout({
         url: siteMeta.url,
         description: siteMeta.tagline,
         email: siteMeta.email,
-        logo: `${siteMeta.url}/images/cullum-and-co-wordmark-orange.png`,
+        logo: `${siteMeta.url}/images/cullum-and-co-wordmark.png`,
         member: { '@id': `${siteMeta.url}/about#scott-cullum` },
       },
       {
@@ -60,21 +50,21 @@ export default function RootLayout({
         '@id': `${siteMeta.url}/about#scott-cullum`,
         name: 'Scott Cullum',
         url: `${siteMeta.url}/about`,
-        jobTitle: 'Creative Technologist & Product Consultant',
+        jobTitle: 'Creative Technologist',
         sameAs: [siteMeta.social.linkedin],
         knowsAbout: [
-          'Product Strategy',
-          'Design Systems',
+          'Creative Technology',
+          'Interaction Design',
+          'Prototyping',
           'Front-end Development',
-          'AI Integration',
-          'Team Leadership',
+          'Graphic Design',
         ],
       },
     ],
   };
 
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${barlowCondensed.variable} ${dmMono.variable}`}>
       <head>
         <link rel="preload" as="image" href={wordmark.src} />
         <script
@@ -82,11 +72,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={manrope.variable}>
+      <body>
         {children}
         <Analytics />
       </body>
     </html>
   );
 }
-

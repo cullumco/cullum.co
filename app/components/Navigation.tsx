@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import Link from 'next/link';
@@ -9,156 +9,118 @@ import { Wordmark } from './Wordmark';
 
 export function Navigation() {
   const pathname = usePathname();
-  const isHomePage = pathname === '/';
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [showWordmark, setShowWordmark] = useState(!isHomePage);
-  const [activeSection, setActiveSection] = useState<string>('');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [contactActive, setContactActive] = useState(false);
+  const [closingMarkVisible, setClosingMarkVisible] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (!isHomePage) return;
+    const contact = document.getElementById('contact');
+    const closingMark = document.querySelector('[data-closing-mark]');
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const id = entry.target.id;
-          if (id === 'contact') {
-            setActiveSection('#contact');
-          } else if (id === 'work') {
-            setActiveSection('#work');
-          } else {
-            setActiveSection('');
-          }
-        }
-      });
-    }, { rootMargin: '-20% 0px -80% 0px', threshold: 0 });
+    const contactObserver = new IntersectionObserver(
+      ([entry]) => setContactActive(entry.isIntersecting),
+      { rootMargin: '-50% 0px -50% 0px' },
+    );
+    // The masthead mark steps aside while the footer mark is on screen, so only
+    // one reads at a time. It returns on the way back up.
+    const markObserver = new IntersectionObserver(([entry]) =>
+      setClosingMarkVisible(entry.isIntersecting),
+    );
 
-    const sections = ['home', 'work', 'contact'];
-    sections.forEach((id) => {
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
-    });
-
-    return () => observer.disconnect();
-  }, [isHomePage]);
-
-  useEffect(() => {
-    if (!isHomePage) {
-      setShowWordmark(true);
-      return;
-    }
-
-    const handleScroll = () => {
-      if (window.scrollY > 100) {
-        setShowWordmark(true);
-        window.removeEventListener('scroll', handleScroll);
-      }
+    if (contact) contactObserver.observe(contact);
+    if (closingMark) markObserver.observe(closingMark);
+    return () => {
+      contactObserver.disconnect();
+      markObserver.disconnect();
     };
+  }, [pathname]);
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [isHomePage]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuButton.current?.focus();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
 
-  const isLinkActive = (href: string) => {
-    if (activeSection === '#contact') return false;
-    if (href === '/work') return pathname === '/work' || pathname.startsWith('/work/');
-    return pathname === href;
-  };
+  const showMark = menuOpen || !closingMarkVisible;
+  const closeMenu = () => setMenuOpen(false);
 
-  const handleLinkClick = () => {
-    setMobileMenuOpen(false);
-  };
+  const links = (className: string) =>
+    nav.slice(1).map((link) => {
+      const isContact = link.href === '#contact';
+      const isPage = !isContact && (pathname === link.href || pathname.startsWith(`${link.href}/`));
+      const active = isContact ? contactActive : isPage && !contactActive;
+      return (
+        <Link
+          key={link.href}
+          href={link.href}
+          onClick={closeMenu}
+          aria-current={isPage ? 'page' : undefined}
+          className={`${className} border-b-2 py-1 transition-colors hover:border-ink ${
+            active ? 'border-ink' : 'border-transparent'
+          }`}
+        >
+          {link.label}
+        </Link>
+      );
+    });
 
   return (
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-orange-600 focus:text-white focus:rounded"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
       >
         Skip to main content
       </a>
-      <nav aria-label="Main navigation" className="fixed top-0 left-0 right-0 z-50 bg-neutral-50 border-b border-neutral-200">
-        <div className="px-8 py-3">
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
+      <nav
+        aria-label="Main navigation"
+        className="fixed inset-x-0 top-0 z-50 border-b border-ink bg-paper text-ink"
+      >
+        <div className="shell flex h-[4.5rem] items-center justify-between">
           <Link
             href="/"
             aria-label={`${siteMeta.name} home`}
-            aria-hidden={!showWordmark && !mobileMenuOpen}
-            tabIndex={showWordmark || mobileMenuOpen ? undefined : -1}
-            className={`shrink-0 rounded-sm transition-opacity duration-300 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-600 ${showWordmark || mobileMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
-            onClick={handleLinkClick}
+            aria-hidden={!showMark}
+            tabIndex={showMark ? undefined : -1}
+            onClick={closeMenu}
+            className={`-ml-1 shrink-0 transition-opacity duration-200 motion-reduce:transition-none ${
+              showMark ? 'opacity-100' : 'pointer-events-none opacity-0'
+            }`}
           >
             <Wordmark />
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex gap-8 text-sm tracking-wide">
-            {nav.slice(1).map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`hover:text-orange-600 transition-colors pb-1 ${
-                  isLinkActive(link.href) ? 'border-b-2 border-orange-600' : ''
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <a
-              href="#contact"
-              className={`hover:text-orange-600 transition-colors pb-1 ${
-                activeSection === '#contact' ? 'border-b-2 border-orange-600' : ''
-              }`}
-            >
-              Contact
-            </a>
-          </div>
+          <div className="hidden gap-8 text-[0.9375rem] font-medium md:flex">{links('')}</div>
 
-          {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2 hover:text-orange-600 transition-colors"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={mobileMenuOpen}
+            ref={menuButton}
+            type="button"
+            className="-mr-2 p-2 md:hidden"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
           >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {menuOpen ? <X size={24} aria-hidden /> : <Menu size={24} aria-hidden />}
           </button>
         </div>
-      </div>
 
-      {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <div id="mobile-navigation" className="md:hidden border-t border-neutral-200 bg-neutral-50">
-          <div className="px-8 py-6">
-            <div className="max-w-7xl mx-auto flex flex-col gap-4">
-              {nav.slice(1).map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={handleLinkClick}
-                  className={`text-lg hover:text-orange-600 transition-colors pb-1 inline-block ${
-                    isLinkActive(link.href) ? 'border-b-2 border-orange-600' : ''
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <a
-                href="#contact"
-                onClick={handleLinkClick}
-                className={`text-lg hover:text-orange-600 transition-colors pb-1 inline-block ${
-                  activeSection === '#contact' ? 'border-b-2 border-orange-600' : ''
-                }`}
-              >
-                Contact
-              </a>
-            </div>
+        <div
+          id="mobile-navigation"
+          hidden={!menuOpen}
+          className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-ink md:hidden"
+        >
+          <div className="shell flex flex-col items-start gap-4 py-6 text-2xl font-bold">
+            {links('')}
           </div>
         </div>
-      )}
       </nav>
     </>
   );
 }
-

@@ -1,43 +1,34 @@
-'use client';
-
 import { homePage } from '@/data/content';
-import { motion } from 'framer-motion';
-import Link from 'next/link';
+import { Folio } from './Folio';
 
 export function HowIHelp() {
+  const { heading, items } = homePage.howIHelp;
   return (
-    <section className="bg-orange-600 border-b-2 border-orange-700 px-8 py-20 text-white">
-      <div className="max-w-7xl mx-auto">
-        <div className="max-w-5xl">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-sm uppercase tracking-[0.2em] text-white/70 mb-8 font-semibold"
-          >
-            {homePage.howIHelp.heading}
-          </motion.h2>
-          <div className="grid md:grid-cols-3 gap-16">
-            {homePage.howIHelp.items.map((item, index) => (
-              <motion.div
-                key={item.href}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="border-t border-white pt-6"
-              >
-                <Link
-                  href={item.href}
-                  className="text-lg font-medium leading-relaxed tracking-tight hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+    <section className="bg-pine py-16 text-paper md:py-24" aria-labelledby="bring-me-in">
+      <div className="shell">
+        <Folio label="Working together" number="01" />
+        <h2 id="bring-me-in" className="headline mb-12 md:mb-20">
+          {heading}
+        </h2>
+        <ol>
+          {items.map((item, index) => (
+            <li
+              key={item.title}
+              className="grid gap-x-10 gap-y-4 border-t border-paper/50 py-8 md:grid-cols-12 md:py-10"
+            >
+              <h3 className="flex items-start gap-4 text-2xl font-bold leading-tight tracking-[-0.02em] md:col-span-6 lg:text-3xl">
+                <span
+                  aria-hidden="true"
+                  className="shrink-0 bg-marigold px-2 py-1 font-mono text-base font-normal tracking-normal text-ink"
                 >
-                  {item.label}
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+                  0{index + 1}
+                </span>
+                {item.title}
+              </h3>
+              <p className="max-w-prose text-lg leading-relaxed md:col-span-6">{item.body}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

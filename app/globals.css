@@ -3,16 +3,61 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Clears the fixed masthead for every in-page anchor. */
+    scroll-padding-top: 6rem;
+  }
+
   body {
-    font-family: var(--font-manrope), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    @apply bg-paper font-sans text-ink;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-  font-size: 15px;
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-16;
+  }
+
+  .credit {
+    @apply font-mono text-xs uppercase leading-relaxed tracking-wide;
+  }
+
+  .headline {
+    @apply text-[2.5rem] font-bold leading-[1.05] tracking-[-0.035em] sm:text-6xl lg:text-7xl;
+  }
+
+  .button {
+    @apply inline-block bg-ink px-6 py-4 font-bold text-paper transition-colors hover:bg-pine focus-visible:outline-ink;
+  }
+
+  .text-link {
+    @apply inline-block border-b-2 border-current py-1 font-bold transition-colors hover:text-pine;
+  }
+
+  /* One uppercase phrase per headline, set on a printed strip. */
+  .strip {
+    @apply mt-[0.24em] block w-fit origin-left -rotate-3 bg-marigold px-[0.16em] pb-[0.06em] pt-[0.02em] font-strip text-[1.18em] uppercase leading-none tracking-[-0.01em] text-ink;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 @media (forced-colors: active) {
@@ -21,4 +66,3 @@ html {
     background-color: CanvasText;
   }
 }
-

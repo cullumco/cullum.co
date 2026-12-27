@@ -1,130 +1,111 @@
-import { servicesPage, siteMeta } from '@/data/content';
-import { socialImage } from '@/data/brand';
+import { servicesPage } from '@/data/content';
+import { pageMetadata } from '@/data/brand';
+import Link from 'next/link';
 import { Navigation } from '@/app/components/Navigation';
 import { Footer } from '@/app/components/Footer';
+import { Folio } from '@/app/components/Folio';
+import { PageHero } from '@/app/components/PageHero';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Services - Cullum & Co',
-  description: 'Creative and technical direction, hands-on prototyping, and support for teams improving how they work. Work with Scott Cullum through Cullum & Co.',
-  alternates: {
-    canonical: `${siteMeta.url}/services`,
-  },
-  openGraph: {
-    title: 'Services - Cullum & Co',
-    description: 'Creative and technical direction, hands-on prototyping, and support for teams improving how they work. Work with Scott Cullum through Cullum & Co.',
-    url: `${siteMeta.url}/services`,
-    siteName: 'Cullum & Co',
-    locale: 'en_US',
-    type: 'website',
-    images: [socialImage],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Services - Cullum & Co',
-    description: 'Creative and technical direction, hands-on prototyping, and support for teams improving how they work. Work with Scott Cullum through Cullum & Co.',
-    images: [socialImage],
-  },
-};
+  description:
+    'Bring Scott Cullum a live agency brief. Agree on one question, a fixed fee, scope and handoff date, and leave with a working prototype your client can try.',
+  path: '/services',
+});
+
+function NumberedList({ items }: { items: { title: string; body: string }[] }) {
+  return (
+    <ol className="grid gap-x-10 md:grid-cols-2">
+      {items.map((item, index) => (
+        <li key={item.title} className="flex gap-4 border-t border-current py-7">
+          <span
+            aria-hidden="true"
+            className="h-fit shrink-0 bg-marigold px-2 py-1 font-mono text-sm text-ink"
+          >
+            0{index + 1}
+          </span>
+          <div>
+            <h3 className="mb-2 text-2xl font-bold leading-tight tracking-[-0.02em]">
+              {item.title}
+            </h3>
+            <p className="max-w-prose text-lg leading-relaxed">{item.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+const sectionHeading =
+  'mb-10 max-w-[18ch] text-4xl font-bold leading-[1.08] tracking-[-0.03em] md:mb-14 md:text-5xl';
 
 export default function ServicesPage() {
+  const { hero, agreement, example, handoff, together } = servicesPage;
   return (
-    <div className="min-h-screen bg-white text-neutral-900">
+    <>
       <Navigation />
-      <main id="main-content" className="pt-32 pb-24 px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="mb-24">
-            <h1 className="text-sm uppercase tracking-[0.2em] text-orange-600 mb-6 font-semibold">
-              {servicesPage.hero.title}
-            </h1>
-            <div className="space-y-6 text-lg text-neutral-700 leading-relaxed max-w-prose">
-              {servicesPage.hero.intro.map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
-            </div>
-          </div>
+      <main id="main-content">
+        <PageHero {...hero} />
 
-          <div className="space-y-1">
-            {servicesPage.services.map((service) => (
-              <div
-                key={service.id}
-                id={service.id}
-                className="bg-white border border-neutral-200 p-6 md:p-12 hover:border-neutral-900 transition-colors scroll-mt-32"
-              >
-                <div className="grid md:grid-cols-12 gap-8">
-                  <div className="md:col-span-5">
-                    <h2 className="text-3xl font-semibold tracking-tight mb-3">
-                      {service.name}
-                    </h2>
-                    <p className="text-neutral-700 text-lg mb-6 leading-relaxed">
-                      {service.summary}
-                    </p>
-                    <div className="space-y-4 text-neutral-700 leading-relaxed max-w-prose">
-                      {service.description.map((desc, idx) => (
-                        <p key={idx}>{desc}</p>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="md:col-span-7 space-y-8">
-                    {service.whatThisIncludes.length > 0 && (
-                      <div>
-                        <h3 className="text-sm uppercase tracking-[0.2em] text-orange-600 mb-4 font-semibold">
-                          What this includes
-                        </h3>
-                        <ul className="space-y-3 text-neutral-700 leading-relaxed">
-                          {service.whatThisIncludes.map((item, idx) => (
-                            <li key={idx} className="flex items-start">
-                              <span className="text-orange-600 mr-3 mt-1">—</span>
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                    {service.goodFor.length > 0 && (
-                      <div>
-                        <h3 className="text-sm uppercase tracking-[0.2em] text-orange-600 mb-4 font-semibold">
-                          Good for
-                        </h3>
-                        <ul className="space-y-3 text-neutral-700 leading-relaxed">
-                          {service.goodFor.map((item, idx) => (
-                            <li key={idx} className="flex items-start">
-                              <span className="text-orange-600 mr-3 mt-1">—</span>
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
+        <section id={agreement.id} className="shell pb-16 md:pb-24">
+          <Folio label={agreement.label} number="01" />
+          <h2 className={sectionHeading}>{agreement.heading}</h2>
+          <NumberedList items={agreement.items} />
+        </section>
+
+        <section className="bg-pine py-16 text-paper md:py-24" aria-labelledby="example-heading">
+          <div className="shell">
+            <Folio label={example.label} number="02" />
+            <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+              <div className="lg:col-span-6">
+                <h2 id="example-heading" className={sectionHeading}>
+                  {example.heading}
+                </h2>
+                <div className="max-w-[34rem] space-y-5 text-lg leading-relaxed md:text-xl md:leading-relaxed">
+                  {example.body.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
                 </div>
+                <p className="credit mt-8 text-marigold">{example.note}</p>
               </div>
-            ))}
-          </div>
-
-          <section className="mt-16 pt-16 border-t border-neutral-200 max-w-prose" aria-labelledby="engagement-heading">
-            <h2 id="engagement-heading" className="text-3xl font-semibold tracking-tight mb-6">
-              {servicesPage.engagement.heading}
-            </h2>
-            <div className="space-y-6 text-lg text-neutral-700 leading-relaxed">
-              {servicesPage.engagement.body.map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
+              <dl className="lg:col-span-6">
+                {example.facts.map((fact) => (
+                  <div key={fact.label} className="border-t border-paper/50 py-6 last:border-b">
+                    <dt className="credit mb-3">{fact.label}</dt>
+                    <dd className="text-xl font-bold leading-snug md:text-2xl md:leading-snug">
+                      {fact.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
-          </section>
-
-          {/* CTA to Work */}
-          <div className="pt-16 mt-16 border-t border-neutral-200">
-            <a
-              href="/work"
-              className="inline-block text-sm uppercase tracking-wide font-medium border-b border-neutral-400 hover:border-neutral-900 transition-colors pb-1"
-            >
-              View work
-            </a>
           </div>
-        </div>
-      </main>
+        </section>
 
+        <section id={handoff.id} className="shell py-16 md:py-24">
+          <Folio label={handoff.label} number="03" />
+          <h2 className={sectionHeading}>{handoff.heading}</h2>
+          <NumberedList items={handoff.items} />
+        </section>
+
+        <section id={together.id} className="shell pb-16 md:pb-24">
+          <Folio label={together.label} number="04" />
+          <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+            <h2 className="max-w-[14ch] text-4xl font-bold leading-[1.08] tracking-[-0.03em] md:text-5xl lg:col-span-6">
+              {together.heading}
+            </h2>
+            <div className="max-w-prose space-y-5 text-lg leading-relaxed lg:col-span-6">
+              {together.body.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              <Link href={together.cta.href} className="text-link">
+                {together.cta.label}
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
       <Footer />
-    </div>
+    </>
   );
 }
