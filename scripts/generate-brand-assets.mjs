@@ -24,7 +24,29 @@ async function sourceImage(path) {
   };
 }
 
-const curledC = await sourceImage('public/images/brand/curled-c-original.png');
+// The original icon is white on orange. Its blue channel runs from the field to
+// the letter, so it doubles as an antialiased mask for the site's own colors.
+async function recoloredIcon(path, field, letter) {
+  const image = PNG.sync.read(await readFile(new URL(path, root)));
+  const toRgb = (hex) => hex.slice(1).match(/../g).map((channel) => parseInt(channel, 16));
+  const from = toRgb(field);
+  const to = toRgb(letter);
+  for (let offset = 0; offset < image.data.length; offset += 4) {
+    const amount = Math.min(1, Math.max(0, (image.data[offset + 2] - 40) / 200));
+    for (let channel = 0; channel < 3; channel += 1) {
+      image.data[offset + channel] = Math.round(
+        from[channel] + (to[channel] - from[channel]) * amount,
+      );
+    }
+  }
+  return {
+    src: `data:image/png;base64,${PNG.sync.write(image).toString('base64')}`,
+    width: image.width,
+    height: image.height,
+  };
+}
+
+const curledC = await recoloredIcon('public/images/brand/curled-c-original.png', colors.marigold, colors.ink);
 const badge = await sourceImage('public/images/brand/cullum-and-co-badge-original.png');
 
 function maskedLogo(color) {
