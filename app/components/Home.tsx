@@ -1,82 +1,32 @@
-'use client';
-
-import { useEffect, useState } from 'react';
 import { homePage } from '@/data/content';
-import { motion } from 'framer-motion';
-import { Wordmark } from './Wordmark';
+import { ScanPrint } from './ScanPrint';
 
 export function Home() {
-  const [hideHeroWordmark, setHideHeroWordmark] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 100) {
-        setHideHeroWordmark(true);
-        window.removeEventListener('scroll', handleScroll);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
+  const { hero } = homePage;
   return (
-    <section id="home" className="min-h-screen flex items-center bg-gradient-to-br from-orange-600 via-orange-500 to-orange-700 text-white px-8 pt-24 pb-32 animate-gradient bg-[length:200%_200%]">
-      <div className="max-w-7xl mx-auto w-full">
-        <div className="max-w-5xl">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: hideHeroWordmark ? 0 : 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="py-8 mb-4"
-            aria-hidden={hideHeroWordmark}
-          >
-            <Wordmark tone="white" />
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="text-5xl md:text-6xl lg:text-7xl font-semibold leading-[0.95] tracking-tight mb-12"
-          >
-            {homePage.hero.subtitle}
-          </motion.h1>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.4 }}
-            className="space-y-6 text-xl md:text-2xl text-white/90 leading-relaxed max-w-prose mb-8"
-          >
-            {homePage.hero.body.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
-            ))}
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.6 }}
-            className="flex gap-8"
-          >
-            <a
-              href={homePage.hero.cta.href}
-              className="inline-block text-sm uppercase tracking-wide font-medium border-b-2 border-white hover:border-white/70 hover:text-white/70 transition-colors pb-1"
-            >
-              {homePage.hero.cta.label}
+    <section id="home" className="shell pb-16 pt-28 md:pb-24 lg:pt-36">
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-5">
+          <p className="credit mb-6">{hero.eyebrow}</p>
+          <h1 className="text-[2.375rem] font-bold leading-[1.04] tracking-[-0.035em] min-[390px]:text-[2.75rem] sm:text-6xl lg:text-[clamp(2.75rem,4vw,3.75rem)]">
+            {hero.title.lead} <span className="strip">{hero.title.strip}</span>
+          </h1>
+          <p className="mt-8 max-w-[34rem] text-lg leading-relaxed md:text-xl md:leading-relaxed">
+            {hero.intro}
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5">
+            <a href={hero.primary.href} className="button">
+              {hero.primary.label}
             </a>
-            <a
-              href="/about"
-              className="inline-block text-sm uppercase tracking-wide font-medium border-b-2 border-white hover:border-white/70 hover:text-white/70 transition-colors pb-1"
-            >
-              More about me
+            <a href={hero.secondary.href} className="text-link">
+              {hero.secondary.label}
             </a>
-          </motion.div>
+          </div>
+        </div>
+        <div className="lg:col-span-7">
+          <ScanPrint {...hero.print} />
         </div>
       </div>
     </section>
   );
 }
-

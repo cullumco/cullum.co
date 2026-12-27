@@ -1,51 +1,43 @@
 import { footer, siteMeta } from '@/data/content';
 import Link from 'next/link';
+import { CopyEmail } from './CopyEmail';
 import { Wordmark } from './Wordmark';
 
 export function Footer() {
   return (
-    <footer id="contact" className="px-8 py-32 bg-neutral-50 border-t border-neutral-200">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-16">
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight mb-6">
-            {footer.heading}
-          </h2>
-          <p className="text-lg text-neutral-700 leading-relaxed max-w-prose mb-10">
-            {footer.invitation}
-          </p>
-          <div className="space-y-4">
+    <footer id="contact" className="scroll-mt-0 bg-marigold pb-10 pt-16 text-ink md:pt-24">
+      <div className="shell">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <h2 className="headline lg:col-span-6">{footer.heading}</h2>
+          <div className="lg:col-span-6">
+            <p className="mb-10 max-w-[34rem] text-lg leading-relaxed md:text-xl md:leading-relaxed">
+              {footer.invitation}
+            </p>
+            <CopyEmail email={footer.email} />
             <a
-              href={`mailto:${footer.email}`}
-              className="text-2xl sm:text-3xl md:text-4xl text-orange-600 hover:text-orange-700 transition-colors inline-block break-all"
+              href={siteMeta.social.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block border-b border-ink py-4 text-xl font-bold underline-offset-4 hover:underline"
             >
-              {footer.email}
+              {footer.linkedinLabel}
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
-            <div>
-              <a
-                href={siteMeta.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xl text-neutral-900 hover:text-orange-600 transition-colors inline-flex items-center gap-2 group"
-              >
-                {footer.linkedinLabel}
-              </a>
-            </div>
           </div>
         </div>
 
-        <div className="pt-16 border-t border-neutral-200">
-          <Link href="/" aria-label={`${siteMeta.name} home`} className="inline-block mb-6">
-            <Wordmark className="w-64 max-w-full" />
+        <div className="mt-20 flex flex-wrap items-end justify-between gap-x-10 gap-y-6 md:mt-28">
+          <Link href="/" aria-label={`${siteMeta.name} home`} data-closing-mark>
+            <Wordmark className="-ml-2 w-56 md:w-72" />
           </Link>
-          <p className="text-neutral-500 text-sm tracking-wide leading-relaxed">
-            {footer.tagline}
-          </p>
-          <p className="text-neutral-400 text-xs mt-8">
-            © {new Date().getFullYear()} {siteMeta.name}. All rights reserved.
-          </p>
+          <div className="credit md:text-right">
+            <p>{footer.tagline}</p>
+            <p>
+              © {new Date().getFullYear()} {siteMeta.name}
+            </p>
+          </div>
         </div>
       </div>
     </footer>
   );
 }
-

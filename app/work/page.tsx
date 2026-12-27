@@ -1,89 +1,59 @@
-import { workPage, siteMeta } from '@/data/content';
-import { socialImage } from '@/data/brand';
+import { workPage } from '@/data/content';
+import { pageMetadata } from '@/data/brand';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Navigation } from '@/app/components/Navigation';
 import { Footer } from '@/app/components/Footer';
+import { Folio } from '@/app/components/Folio';
+import { PageHero } from '@/app/components/PageHero';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Work - Cullum & Co',
-  description: 'My work across design, engineering, and product, including Cullum & Co projects and my contributions at World Wide Technology and AKQA.',
-  alternates: {
-    canonical: `${siteMeta.url}/work`,
-  },
-  openGraph: {
-    title: 'Work - Cullum & Co',
-    description: 'My work across design, engineering, and product, including Cullum & Co projects and my contributions at World Wide Technology and AKQA.',
-    url: `${siteMeta.url}/work`,
-    siteName: 'Cullum & Co',
-    locale: 'en_US',
-    type: 'website',
-    images: [socialImage],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Work - Cullum & Co',
-    description: 'My work across design, engineering, and product, including Cullum & Co projects and my contributions at World Wide Technology and AKQA.',
-    images: [socialImage],
-  },
-};
+  description:
+    'Interactive work by Scott Cullum, including WWF Together and Verizon Express Store at AKQA, projects at World Wide Technology and independent experiments.',
+  path: '/work',
+});
 
 export default function WorkPage() {
   return (
-    <div className="min-h-screen bg-white text-neutral-900">
+    <>
       <Navigation />
-      <main id="main-content" className="pt-32 pb-24 px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="mb-24">
-            <h1 className="text-sm uppercase tracking-[0.2em] text-orange-600 mb-6 font-semibold">
-              {workPage.hero.title}
-            </h1>
-            <div className="space-y-6 text-lg text-neutral-700 leading-relaxed max-w-prose">
-              {workPage.hero.intro.map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
+      <main id="main-content">
+        <PageHero {...workPage.hero} />
+
+        {workPage.groups.map((group, groupIndex) => (
+          <section key={group.company} className="shell pb-16 md:pb-24">
+            <Folio label={group.label} number={`0${groupIndex + 1}`} />
+            <h2 className="mb-10 text-4xl font-bold leading-[1.08] tracking-[-0.03em] md:mb-14 md:text-5xl">
+              {group.heading}
+            </h2>
+            <div className="grid gap-x-10 gap-y-14 md:grid-cols-2">
+              {workPage.projects
+                .filter((project) => project.company === group.company)
+                .map((project) => (
+                  <Link key={project.slug} href={`/work/${project.slug}`} className="group block">
+                    <div className="relative aspect-[16/10] overflow-hidden bg-mint">
+                      <Image
+                        src={project.image}
+                        alt=""
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="mt-4 border-t border-ink pt-4">
+                      <h3 className="mb-3 text-2xl font-bold leading-tight tracking-[-0.02em] underline-offset-4 group-hover:underline md:text-3xl">
+                        {project.name}
+                      </h3>
+                      <p className="max-w-prose text-lg leading-relaxed">{project.tagline}</p>
+                    </div>
+                  </Link>
+                ))}
             </div>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-1">
-            {workPage.projects.map((project) => (
-              <Link
-                key={project.slug}
-                href={`/work/${project.slug}`}
-                className="group border border-neutral-200 hover:border-neutral-900 transition-all bg-white overflow-hidden block"
-              >
-                {project.image && (
-                  <div className="aspect-[16/10] relative bg-neutral-100 overflow-hidden">
-                    <Image
-                      src={project.image}
-                      alt={project.name}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-                )}
-                <div className="p-12">
-                  <p className="text-sm uppercase tracking-[0.2em] text-neutral-500 mb-3 font-semibold">
-                    {project.company}
-                  </p>
-                  <h2 className="text-2xl font-semibold tracking-tight mb-3 group-hover:text-orange-600 transition-colors">
-                    {project.name}
-                  </h2>
-                  <p className="text-neutral-700 leading-relaxed">
-                    {project.tagline}
-                  </p>
-                  <span className="inline-block mt-6 text-sm uppercase tracking-wide font-medium border-b border-neutral-400 group-hover:border-neutral-900 transition-colors pb-1">
-                    Read case study
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
+          </section>
+        ))}
       </main>
-
       <Footer />
-    </div>
+    </>
   );
 }

@@ -1,6 +1,6 @@
 # Cullum & Co
 
-Scott Cullum's practice website, branded Cullum & Co and built with Next.js 14. The site keeps Scott's first-person voice, experience, and judgment central, with trusted collaborators and AI agents joining when the work calls for them. Case studies include his Cullum & Co projects and work at their credited organizations.
+Scott Cullum's practice website, branded Cullum & Co and built with Next.js 14. The site presents Scott's independent creative technology practice for agencies, in his first-person voice. Case studies include his Cullum & Co projects and work at their credited organizations.
 
 Canonical site: https://cullumandco.com. Current contact: scott@cullumandco.com. Page metadata, structured data, sitemap, and robots use the URL in `siteMeta`; the footer uses its email address.
 
@@ -21,9 +21,8 @@ Open [http://localhost:3000](http://localhost:3000) to view the site.
 - **Framework**: Next.js 14 (App Router)
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS
-- **Font**: Inter (via next/font)
+- **Fonts**: Inter, Barlow Condensed and DM Mono (via next/font)
 - **Icons**: Lucide React
-- **Animations**: Framer Motion
 
 ## 🏗️ Project Structure
 
@@ -67,20 +66,18 @@ npm run typecheck  # Type check without building
 ## 🌐 Site Structure
 
 - **Main Page** (`/`): Single-page scroll with sections:
-  - Home (hero section with orange background)
-  - "How I help" (full-width orange section)
+  - Home (headline and scannable Baltimore print)
+  - "Bring me in early"
   - Work (project previews)
   - Contact
 
 - **About Page** (`/about`): Professional background and experience
   - Bio and approach
-  - Interactive career timeline with scroll animations
+  - Career timeline
   - Photo and personal details
 
-- **Services Page** (`/services`): Detailed service offerings
-  - Service descriptions
-  - What's included
-  - Good for sections
+- **Services Page** (`/services`): How a first project works
+  - What we agree on, an illustrative brief, what you'll have
 
 - **Project Pages** (`/work/[slug]`): Individual case studies
   - Ignition Zero & Project AIR
@@ -91,10 +88,9 @@ npm run typecheck  # Type check without building
 ## 🎨 Design Features
 
 - Mobile-first responsive design
-- Orange accent color system (orange-600 for section headers and CTAs)
+- Paper, ink, pine and marigold palette, with mint for the scanner print
 - Smooth scroll navigation with Intersection Observer
-- Page transitions with Framer Motion (300ms fade)
-- Interactive timeline with scroll-based animations
+- One interaction: a scanner band over the hero print (`ScanPrint.tsx`)
 - Optimized font loading (next/font)
 - SEO optimized (JSON-LD, Open Graph, Twitter Cards)
 - Accessible (ARIA labels, keyboard navigation)
@@ -116,6 +112,6 @@ All rights reserved © 2026 Cullum & Co
 
 ## Brand assets
 
-`public/images/cullum-and-co-wordmark.png` is the original, unmodified transparent wordmark supplied for the Studio One deck (2018 × 779). Keep its aspect ratio and letterforms. The `Wordmark` component uses its exact alpha as a CSS mask: white on the orange hero, and the site's `orange-600` on light navigation and footer backgrounds. The original scroll handoff reveals the header mark after 100px; opening the mobile menu also reveals it. Forced-color mode uses the system text color.
+`public/images/cullum-and-co-wordmark.png` is the original, unmodified transparent wordmark supplied for the Studio One deck (2018 × 779). Keep its aspect ratio and letterforms. The `Wordmark` component uses its exact alpha as a CSS mask in the current text color. The header mark hides while the footer mark is on screen, so only one reads at a time. Forced-color mode uses the system text color.
 
 Run `node scripts/generate-brand-assets.mjs` to regenerate the orange logo metadata asset, social sharing card, and reversed PNG icons from that same alpha mask using Next.js ImageResponse. The generator resolves the site's actual Tailwind orange token. The headshot and historical project images remain in their original contexts.
